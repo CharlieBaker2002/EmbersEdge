@@ -29,7 +29,7 @@ public static class OreBuildKitBuilder
         { "Cargoloft", 4 }, { "DroneDock", 4 },
         // infrastructure
         { "Constructor", 4 }, { "Refiner", 5 }, { "EmberCannon", 4 }, { "Chip Charger", 3 },
-        { "Chip Factory", 5 }, { "Cell", 4 }, { "Collector", 3 }, { "Tube", 2 }, { "Belt", 1 }, { "Healing Platform", 3 }, { "Old Research Facility", 4 }, { "ConverterNew", 3 },
+        { "Chip Factory", 5 }, { "Cell", 4 }, { "Collector", 3 }, { "Tube", 2 }, { "Belt", 1 }, { "Bundler", 6 }, { "Healing Platform", 3 }, { "Old Research Facility", 4 }, { "ConverterNew", 3 },
         // granted / never built by hand
         { "Vessel", 0 }, { "Expander", 0 }, { "Telepad", 0 },
     };

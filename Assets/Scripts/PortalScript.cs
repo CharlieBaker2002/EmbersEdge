@@ -362,12 +362,10 @@ public class PortalScript : MonoBehaviour
             this.QA(() =>
             {
                 CameraScript.Flip(Vector2.zero, 2.75f, 1f);
-                Shockwave.Spawn(CameraScript.i.transform.position, 2.25f, 0.5f, 2f);
             },1f);
-            this.QA(() =>
-            {
-                Shockwave.Spawn(Vector3.zero, 2.75f, -3f, 5f);
-            },2f);
+            // No extra shockwaves on the way home: the opening EEWave ring above and the RevealFX ring
+            // when the player rematerialises (CameraScript.FlipI → CS.Show) are the whole set. The
+            // 1s and 2s Shockwave.Spawn punches that used to sit between them were cut.
 
             StartCoroutine(EmitReversePortalEmbers(EmbersEdge.mainCore.transform.position));
             IM.i.StartCoroutine(IM.i.PS5InitColor(2));
@@ -498,7 +496,11 @@ public class PortalScript : MonoBehaviour
             anim.SetBool("Morph", true);
             yield return null;
         }
-        yield return new WaitForSeconds(3.75f);
+        // Hold the quick-transition time scale until the arrival is actually over. From PortalFR the
+        // reverse Flip starts 0.72s later and takes 4s (2s in + 1.2s + 0.8s out), then the lens release
+        // runs 3s with the UI fading back in at 70% — so ~6.8s. (3.75s dropped to 1× mid-flip, with the
+        // whole un-distort then crawling at normal speed.)
+        yield return new WaitForSeconds(6.8f);
         if (id != 0 || SetM.quickTransition)
         {
             SpawnManager.instance.CancelTS(id);

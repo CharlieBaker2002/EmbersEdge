@@ -9,8 +9,9 @@ using UnityEngine;
 /// tight cluster) or is sliding onto the next. A step begins when the pooled sources touching
 /// any tile have paid energyPerStep for EVERY chip that will move (rate-paced: the bucket fills
 /// against the grid's per-frame caps, the step fires when it holds the bill) — stationary chips
-/// cost nothing. Then every mover slides one tile forward over stepSeconds, the tiles' chevrons
-/// scroll together, and the tail's chips cross onto the exit cell.
+/// cost nothing. Then every mover slides one tile forward over stepSeconds, the chevrons of the
+/// tiles doing the moving scroll together (<see cref="Belt.running"/> — a jammed stack and the
+/// empty belt behind it stand still), and the tail's chips cross onto the exit cell.
 ///
 /// The end (user rules 2026-09-14): the line never waits on the end as a whole — chips keep
 /// moving up — but the TAIL only lets go of as much chip as the building at the exit cell is
@@ -408,11 +409,14 @@ public class BeltLine
         }
         bucket = Mathf.Max(0f, bucket - cost);
         host.ClearDraw();
-        // commit: lift every mover off its tile first, then seat each on the next
+        // commit: lift every mover off its tile first, then seat each on the next — the tiles a
+        // mover leaves or lands on are the ones that run this step
+        for (int i = 0; i < members.Count; i++) members[i].running = false;
         for (int k = 0; k < movers.Count; k++)
         {
             var e = movers[k];
             e.tile.occupants.Remove(e);
+            e.tile.running = true;
             e.from = e.chip != null ? (Vector2)e.chip.transform.position : e.tile.Centre + Belt.SlotOffset(e.slot);
             e.moving = true;
         }
@@ -425,9 +429,45 @@ public class BeltLine
                 e.tile = e.tile.next;
                 e.slot = FreeSlot(e.tile);
                 e.tile.occupants.Add(e);
+                e.tile.running = true;
             }
         }
+        SpreadRunning();
         stepT = 0f;
+    }
+
+    /// <summary>Which tiles scroll this step, beyond the ones a mover leaves or lands on (user
+    /// call 2026-09-18: a belt full in one section and flowing in another moves only where it
+    /// moves chip): the empty stretch joined to a running tile runs with it, so a flowing
+    /// section reads as one belt rather than a patchwork under its chips. A JAMMED tile — seated
+    /// chips with nowhere to go: the stack at a blocked end, a side branch starved at its merge —
+    /// stands still and cuts the spread, so the empty belt behind a jam is frozen too. A stack
+    /// that trickles (the end takes one chip a step) runs: something leaves each of its tiles.</summary>
+    void SpreadRunning()
+    {
+        bfs.Clear();
+        for (int i = 0; i < members.Count; i++) if (members[i].running) bfs.Enqueue(members[i]);
+        while (bfs.Count > 0)
+        {
+            var cur = bfs.Dequeue();
+            if (cur.next != null && JoinsRun(cur.next)) bfs.Enqueue(cur.next);
+            for (int p = 0; p < cur.prev.Count; p++) if (JoinsRun(cur.prev[p])) bfs.Enqueue(cur.prev[p]);
+        }
+    }
+
+    /// <summary>An idle neighbour joins the run unless it's jammed (a seated chip that isn't
+    /// moving — an arriving one already marked its tile). A chip still easing on (landT) is not
+    /// a jam: it just wasn't ready for this step.</summary>
+    bool JoinsRun(Belt b)
+    {
+        if (b == null || b.running || b.line != this) return false;
+        for (int k = 0; k < b.occupants.Count; k++)
+        {
+            var e = b.occupants[k];
+            if (e.landT >= 1f && !e.moving) return false;
+        }
+        b.running = true;
+        return true;
     }
 
     void TickStep(float dt)
@@ -446,7 +486,7 @@ public class BeltLine
         if (f != frameShown)
         {
             frameShown = f;
-            for (int i = 0; i < members.Count; i++) members[i].ShowFrame(f);
+            for (int i = 0; i < members.Count; i++) if (members[i].running) members[i].ShowFrame(f);   // a jammed section keeps its frame
         }
         if (stepT >= 1f) FinishStep();
     }
@@ -509,7 +549,9 @@ public class BeltLine
 
     /// <summary>Whatever the exit cell lands in: a chip consumer or Collector whose footprint
     /// holds the exit point first, then a Collector the cell touches, then the nearest consumer
-    /// whose ring covers it.</summary>
+    /// whose ring covers it. A consumer that takes handovers only at one spot (the Bundler's
+    /// hopper — <see cref="IChipConsumer.AcceptsHandoverAt"/>) is the end only when the exit
+    /// cell IS that spot; ending elsewhere on it counts as nothing there (the chips stack up).</summary>
     void RefreshEnd(bool force = false)
     {
         if (!force && Time.time - endT < 0.25f) return;
@@ -523,7 +565,7 @@ public class BeltLine
             var c = all[k];
             if (!(c is Component comp) || comp == null) continue;
             var b = ChipConsumers.BuildingOf(c);
-            if (b != null && ChipConsumers.FootprintContains(b, x)) { end = c; return; }
+            if (b != null && ChipConsumers.FootprintContains(b, x) && c.AcceptsHandoverAt(x)) { end = c; return; }
         }
         var cols = Collector.All;
         for (int k = 0; k < cols.Count; k++)
@@ -540,6 +582,7 @@ public class BeltLine
             float r = c.ChipIntakeRadius;
             float d = (c.ChipDropPoint - x).sqrMagnitude;
             if (d > r * r || d >= bd) continue;
+            if (!c.AcceptsHandoverAt(x)) continue;
             end = c;
             bd = d;
         }

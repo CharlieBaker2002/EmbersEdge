@@ -57,6 +57,18 @@ public interface IChipConsumer
     /// already passed <see cref="AcceptsChip"/>; return true once it is taken in (swallowed,
     /// shelved), false to leave it for the ordinary ring suction. Default false.</summary>
     bool TakeDelivered(OreChip chip) => false;
+
+    /// <summary>On the bag-drone fleet's job board — hauled to and dumped at like any customer.
+    /// False for a machine fed only by plumbing (the Bundler: a belt into its hopper), which the
+    /// fleet then never fetches for or detours to; such a consumer keeps <see cref="ChipAppeal"/>
+    /// 0 so it never holds dibs on chip either. Default true.</summary>
+    bool OnDroneBoard => true;
+
+    /// <summary>May a direct handover land at this point — a Belt's exit cell, a Tube's or
+    /// Collector's doorstep? Anywhere by default; a building with ONE hopper (the Bundler) says
+    /// no elsewhere, so a belt ending on the wrong side of it isn't that belt's end and stacks
+    /// up instead of spilling chip the building would never take.</summary>
+    bool AcceptsHandoverAt(Vector2 p) => true;
 }
 
 /// <summary>
@@ -296,6 +308,7 @@ public static class ChipConsumers
         {
             var c = all[k];
             if (!Active(c) || NetDemandSpace(c) <= 0f) continue;
+            if (!c.OnDroneBoard) continue;   // belt-fed only (the Bundler): never a haul
             if (constructionOnly && !(c is GhostIntake)) continue;
             if ((c is Tube) != shelving) continue;
             if (IsNonHostStoreBox(c)) continue;   // one bid per shelf (PERF)

@@ -81,7 +81,34 @@ public class MineDungeonManager : MonoBehaviour
     void Start()
     {
         if (authoring == null) authoring = Resources.Load<MineAuthoringSO>("MineAuthoring");
+        int startEra = RefreshManager.i != null ? RefreshManager.i.STARTDUNGEON : 1;   // 1-based
+        if (startEra >= 2 && GS.era == 0)
+        {
+            StartCoroutine(StartInEra(startEra));
+            return;
+        }
         GS.OnNewEra += GenerateDungeon;             // regenerate each era (cf. DM.Start)
+        if (generateOnStart) GenerateDungeon(GS.era);
+    }
+
+    /// <summary>The START DUNGEON cheat (RefreshManager.STARTDUNGEON = 2 / 3): jump the day and the
+    /// era before the first generation, with the same pacing the retired room-based DM.Start used
+    /// (the era jump fires every OnNewEra listener — day reset, UI, glow globals — then the dungeon
+    /// is generated once for the target era).</summary>
+    System.Collections.IEnumerator StartInEra(int startEra)
+    {
+        yield return new WaitForSeconds(1f);
+        SpawnManager.day = startEra == 2
+            ? GS.daysforeraComplete[0]
+            : GS.daysforeraComplete[0] + GS.daysforeraComplete[1];
+        yield return new WaitForSeconds(1f);
+        GS.IncrementEra();
+        if (startEra >= 3)
+        {
+            yield return new WaitForSeconds(3f);
+            GS.IncrementEra();
+        }
+        GS.OnNewEra += GenerateDungeon;
         if (generateOnStart) GenerateDungeon(GS.era);
     }
 

@@ -18,8 +18,10 @@ using UnityEngine;
 /// The line moves as ONE: every chip aboard steps one tile forward together, each step costing
 /// <see cref="energyPerStep"/> PER CHIP from the sources touching ANY tile of the line (a chip
 /// riding 10 tiles pays 10 steps = 1 energy at the default 0.1; 10 chips over 10 tiles = 10),
-/// and the tiles animate only while a step is in progress — a belt with nothing on it stands
-/// still. At the tail a chip leaves only while the building at the exit cell is accepting chip
+/// and only the tiles doing the moving animate, only while a step is in progress: a chip leaves
+/// or lands on them, or they're the empty belt joined to one. The stack jammed at a blocked end
+/// (and the empty belt cut off behind it) stands still, as does a belt with nothing on it (user
+/// call 2026-09-18). At the tail a chip leaves only while the building at the exit cell is accepting chip
 /// right now, and only as many as it currently wants — fed straight in. Otherwise (nothing
 /// there, or a full / crushing / unpowered building) the chips stay aboard and stack up at the
 /// end (costing nothing while stacked); a line facing into itself piles up on the tile closing the loop.
@@ -74,6 +76,10 @@ public class Belt : Building
     [System.NonSerialized] public readonly List<Belt> prev = new List<Belt>();
     /// <summary>The chips on (or sliding onto) this tile.</summary>
     [System.NonSerialized] public readonly List<BeltLine.Entry> occupants = new List<BeltLine.Entry>();
+    /// <summary>Set by the line as each step commits: this tile's chevrons scroll for the step — a
+    /// chip leaves or lands on it, or it's an empty stretch joined to one. False = frozen: a
+    /// jammed tile (seated chips with nowhere to go) or the empty belt cut off behind a jam.</summary>
+    [System.NonSerialized] public bool running;
 
     public override bool ShowsHealthBar => false;
     public override float PeakEnergyDemand => 0f;   // ONE gauge per line (BeltEnergyBar), not a ThrottleBar per tile
@@ -145,7 +151,9 @@ public class Belt : Building
         if (line != null && line.host == this) line.Tick(Time.deltaTime);
     }
 
-    /// <summary>Show a frame — the line drives every tile of a run in step.</summary>
+    /// <summary>Show a frame — the line drives every RUNNING tile of a run in step (one counter
+    /// per line, so the moving section stays seamless across tile borders; a frozen tile keeps
+    /// its frame and snaps back into phase when it next runs).</summary>
     public void ShowFrame(int i)
     {
         if (sr == null || frames == null || frames.Length == 0) return;

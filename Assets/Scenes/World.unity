@@ -5842,6 +5842,7 @@ MonoBehaviour:
   - {fileID: 2973524418477286163, guid: 0c61dc6ccd20347e58e6c03091a8f2d8, type: 3}
   - {fileID: 6626307230427586340, guid: e93500694c1324465bc1e01234278402, type: 3}
   - {fileID: 7220606991285372792, guid: 76715980442db4157b0ff35569804f98, type: 3}
+  - {fileID: 9063898299205722354, guid: 6d15e48ff2cce41339c0cc81d090da0b, type: 3}
   baseBuildingSciences: []
   barons:
   - {fileID: 1402483098}
@@ -36043,6 +36044,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 1229547535605268372, guid: 2673e6766008d45a687aabf1099685cd, type: 3}
   - {fileID: 323440563046157391, guid: d25a859398dc84488929e9206995f574, type: 3}
+  - {fileID: 9063898299205722354, guid: 6d15e48ff2cce41339c0cc81d090da0b, type: 3}
 --- !u!114 &1362306591
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51959,14 +51961,11 @@ MonoBehaviour:
   buildings:
   - {fileID: 323440563046157391, guid: bc024c4044cb24255aabb3d97bc4b96d, type: 3}
   - {fileID: 323440563046157391, guid: e2161ff026b2b48899f7cd40ac500ff1, type: 3}
-  - {fileID: 323440563046157391, guid: ee9cda1c7d2004435a190238d12825e9, type: 3}
-  - {fileID: 0}
   - {fileID: 323440563046157391, guid: b5ddb25a104a54785b79e82ef5cb2157, type: 3}
+  - {fileID: 323440563046157391, guid: ee9cda1c7d2004435a190238d12825e9, type: 3}
   - {fileID: 0}
   - {fileID: 7220606991285372792, guid: 76715980442db4157b0ff35569804f98, type: 3}
   - {fileID: 2000541545583142029, guid: 22813059b8262459ea73bf3d73148974, type: 3}
-  - {fileID: 8949586911344664711, guid: 17161f9b0eaf04871b03601ab7673049, type: 3}
-  - {fileID: 8949586911344664711, guid: 72c08a139899e4ade8cff549617bc608, type: 3}
   - {fileID: 0}
   - {fileID: 2000541545583142029, guid: 807d33c070f6b4826a5152f0859d2a54, type: 3}
   - {fileID: 4464479778263070814, guid: ffe893d2c949d4b83a265550d4f6d0d4, type: 3}

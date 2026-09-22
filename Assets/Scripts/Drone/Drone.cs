@@ -2471,6 +2471,7 @@ public class Drone : AllyAI, IOnDeath
         {
             var c = ChipConsumers.all[k];
             if (!ChipConsumers.Active(c)) continue;
+            if (!c.OnDroneBoard) continue;                      // belt-fed only (the Bundler): never a dump stop
             if (ChipConsumers.IsNonHostStoreBox(c)) continue;   // one bid per shelf (PERF)
             // a shelf counts by PHYSICAL room (its ring-netted gross want), not net of other
             // drones' reservations: chip in hand beats a claim in flight — the scrap pile is
