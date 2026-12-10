@@ -1,0 +1,494 @@
+fileFormatVersion: 2
+guid: 87cb3012e4ef14856b9db82621aa2cfe
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2279764540850014847
+    second: ShipPower_0
+  - first:
+      213: 2695193506414632203
+    second: ShipPower_1
+  - first:
+      213: -1486740909972168405
+    second: ShipPower_2
+  - first:
+      213: -2756478284363690137
+    second: ShipPower_3
+  - first:
+      213: -3836656224390795447
+    second: ShipPower_4
+  - first:
+      213: -6311009621551468880
+    second: ShipPower_5
+  - first:
+      213: -3017712481795867560
+    second: ShipPower_6
+  - first:
+      213: 5844538322233689323
+    second: ShipPower_7
+  - first:
+      213: 1682332451205508039
+    second: ShipPower_8
+  - first:
+      213: -2625564428690738650
+    second: ShipPower_9
+  - first:
+      213: -2057453490028302942
+    second: ShipPower_10
+  - first:
+      213: 624868736474614283
+    second: ShipPower_11
+  - first:
+      213: -5788891550774605181
+    second: ShipPower_12
+  - first:
+      213: 2824445703926329025
+    second: ShipPower_13
+  - first:
+      213: -5063552854615266413
+    second: ShipPower_14
+  - first:
+      213: 1321563535201042076
+    second: ShipPower_15
+  - first:
+      213: 1887272428772690293
+    second: ShipPower_16
+  - first:
+      213: 4140191636541787013
+    second: ShipPower_17
+  - first:
+      213: 3359606122438392692
+    second: ShipPower_18
+  - first:
+      213: 1184199098161552178
+    second: ShipPower_19
+  - first:
+      213: -7344932900903589639
+    second: ShipPower_20
+  - first:
+      213: 5611765722668742988
+    second: ShipPower_21
+  - first:
+      213: -1006561983139617077
+    second: ShipPower_22
+  - first:
+      213: 342689379581340095
+    second: ShipPower_23
+  - first:
+      213: -6380716107162398441
+    second: ShipPower_24
+  - first:
+      213: -6031105569272477433
+    second: ShipPower_25
+  - first:
+      213: 2533736930873807907
+    second: ShipPower_26
+  - first:
+      213: 4027914086081418503
+    second: ShipPower_27
+  - first:
+      213: -3536240205771101779
+    second: ShipPower_28
+  - first:
+      213: 8343045471493981711
+    second: ShipPower_29
+  - first:
+      213: 7673683070707442183
+    second: ShipPower_30
+  - first:
+      213: -8508312406774597296
+    second: ShipPower_31
+  - first:
+      213: 3846402601939273494
+    second: ShipPower_32
+  - first:
+      213: -2071314566553701579
+    second: ShipPower_33
+  - first:
+      213: 7089222627859376861
+    second: ShipPower_34
+  - first:
+      213: 3195847598892774610
+    second: ShipPower_35
+  - first:
+      213: -793706579260444784
+    second: ShipPower_36
+  - first:
+      213: 8941181249619173737
+    second: ShipPower_37
+  - first:
+      213: -4938604652125367295
+    second: ShipPower_38
+  - first:
+      213: 6388485070677811185
+    second: ShipPower_39
+  - first:
+      213: 7121586964389775880
+    second: ShipPower_40
+  - first:
+      213: 8303312087789617840
+    second: ShipPower_41
+  - first:
+      213: 9031296263779335529
+    second: ShipPower_42
+  - first:
+      213: -3538535029038207717
+    second: ShipPower_43
+  - first:
+      213: 5118460086559680576
+    second: ShipPower_44
+  - first:
+      213: 3691742038566397771
+    second: ShipPower_45
+  - first:
+      213: 8896988659744494502
+    second: ShipPower_46
+  - first:
+      213: 189204975010866559
+    second: ShipPower_47
+  - first:
+      213: -8417240631275118849
+    second: ShipPower_48
+  - first:
+      213: 5547312656207453467
+    second: ShipPower_49
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ShipPower_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7a85ec65c953af10800000000000000
+      internalID: 2279764540850014847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShipPower_1
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 0
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0d98ced630476520800000000000000
+      internalID: 2695193506414632203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShipPower_2
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 0
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b21611cf4090e5be0800000000000000
+      internalID: -1486740909972168405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShipPower_3
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 0
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76f8c65da950fb9d0800000000000000
+      internalID: -2756478284363690137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShipPower_4
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 0
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94f25ebcd7571cac0800000000000000
+      internalID: -3836656224390795447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShipPower_5
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 0
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0be2a55bf2aca68a0800000000000000
+      internalID: -6311009621551468880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShipPower_6
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 0
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7468a92eb61c4e19b24290d2915f5a8
+      internalID: -3017712481795867560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShipPower_7
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 0
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88134eb4819674235b73b29100736322
+      internalID: 5844538322233689323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: cf4743a492e6d4cb789e575528b3fbed, type: 3}
+      name: _Emission
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":1.0},"gridSpriteSize":{"x":44.0,"y":44.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      ShipPower_0: 2279764540850014847
+      ShipPower_1: 2695193506414632203
+      ShipPower_2: -1486740909972168405
+      ShipPower_3: -2756478284363690137
+      ShipPower_4: -3836656224390795447
+      ShipPower_5: -6311009621551468880
+      ShipPower_6: -3017712481795867560
+      ShipPower_7: 5844538322233689323
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

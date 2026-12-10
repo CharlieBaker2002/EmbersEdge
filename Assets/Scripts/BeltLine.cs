@@ -276,16 +276,20 @@ public class BeltLine
         if (contactT > 0f) return;
         contactT = 0.1f;
         if (Free <= 0) return;
-        for (int k = OreChip.all.Count - 1; k >= 0; k--)
-        {
-            var chip = OreChip.all[k];
-            if (chip == null || chip.Absorbing || chip.Fading || chip.Stored) continue;
-            if (chip.claimedBy != null || chip.PulledByPlayer || chip.PulledByCollector) continue;   // in someone's hands — crossing, not landing
-            if (chip.transform.InDungeon()) continue;
-            var tile = Belt.At(BaseCell.Of(chip.transform.position));
-            if (tile == null || tile.line != this) continue;
-            TryLoad(chip, tile);
-        }
+        for (int k = OreChip.all.Count - 1; k >= 0; k--) ContactLoad(OreChip.all[k]);
+        // a package set down on bare ground (its tile was demolished under it) gets back on the
+        // same way: a tile under it. Packages keep their own registry — see Package.
+        for (int k = Package.loose.Count - 1; k >= 0; k--) ContactLoad(Package.loose[k]);
+    }
+
+    void ContactLoad(OreChip chip)
+    {
+        if (chip == null || chip.Absorbing || chip.Fading || chip.Stored) return;
+        if (chip.claimedBy != null || chip.PulledByPlayer || chip.PulledByCollector) return;   // in someone's hands — crossing, not landing
+        if (chip.transform.InDungeon()) return;
+        var tile = Belt.At(BaseCell.Of(chip.transform.position));
+        if (tile == null || tile.line != this) return;
+        TryLoad(chip, tile);
     }
 
     void TickLanding(float dt)
@@ -316,7 +320,7 @@ public class BeltLine
     {
         if (tail == null || closed || end == null) return 0f;
         if (end is CrushGenerator g && !g.MayTakeFrom(CrushGenerator.Feed.IntoBelt)) return 0f;   // a Solo's Collector goes first
-        if (end is IChipConsumer c) return ChipConsumers.Active(c) ? Mathf.Max(0f, c.ChipDemandSpace) : 0f;
+        if (end is IChipConsumer c) return ChipConsumers.Active(c) ? Mathf.Max(0f, c.HandoverSpaceAt(ExitPoint)) : 0f;
         if (end is Collector col)
             return col != null && col.builtYet && !col.MarkedForDemolition ? Mathf.Max(0, col.capacity - col.Reserved) * 2f : 0f;
         return 0f;
@@ -345,6 +349,9 @@ public class BeltLine
 
     bool EndTakes(OreChip chip)
     {
+        // a package is not chip: only a building that takes packages AT THIS EXIT gets one (a
+        // landed ship's compartment of its colour, through the dock) — never a Collector's pile
+        if (chip is Package p) return end is IChipConsumer pc && pc.AcceptsPackage(p, ExitPoint);
         if (!(end is IChipConsumer c)) return true;
         return c.AcceptsChip(chip.sizeClass, chip.element) && !(chip.refined && c.RefusesRefined);
     }
@@ -520,14 +527,17 @@ public class BeltLine
         var chip = e.chip;
         if (chip == null || chip.Absorbing || chip.Fading) return;
         bool open = end is IChipConsumer t ? ChipConsumers.Active(t) && EndTakes(chip)
-                  : end is Collector col && col != null && col.builtYet && !col.MarkedForDemolition;
+                  : end is Collector col && col != null && col.builtYet && !col.MarkedForDemolition && !(chip is Package);
         if (open)
         {
             chip.Unstore();
             Place(chip, ExitPoint + Belt.SlotOffset(e.slot));
             Still(chip);
-            if (end is IChipConsumer c) c.TakeDelivered(chip);
-            return;
+            bool taken = !(end is IChipConsumer c) || c.TakeDelivered(chip);
+            // loose ORE left on a doorstep is eaten by the building's own suction; a package has
+            // no such second chance (nothing picks one up off the ground) — back onto the tail
+            if (taken || !(chip is Package)) return;
+            chip.Store(this);
         }
         if (tail != null && tail.occupants.Count < Mathf.Max(0, host.chipsPerTile))
         {

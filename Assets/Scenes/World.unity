@@ -5843,6 +5843,8 @@ MonoBehaviour:
   - {fileID: 6626307230427586340, guid: e93500694c1324465bc1e01234278402, type: 3}
   - {fileID: 7220606991285372792, guid: 76715980442db4157b0ff35569804f98, type: 3}
   - {fileID: 9063898299205722354, guid: 6d15e48ff2cce41339c0cc81d090da0b, type: 3}
+  - {fileID: 5674333412658995822, guid: c5edecbabd7964ac7ba1a797cf0d6e3a, type: 3}
+  - {fileID: 536099872688549585, guid: b43bcbb361a3c48578b7e48795a03598, type: 3}
   baseBuildingSciences: []
   barons:
   - {fileID: 1402483098}
@@ -36045,6 +36047,9 @@ MonoBehaviour:
   - {fileID: 1229547535605268372, guid: 2673e6766008d45a687aabf1099685cd, type: 3}
   - {fileID: 323440563046157391, guid: d25a859398dc84488929e9206995f574, type: 3}
   - {fileID: 9063898299205722354, guid: 6d15e48ff2cce41339c0cc81d090da0b, type: 3}
+  - {fileID: 0}
+  - {fileID: 5674333412658995822, guid: c5edecbabd7964ac7ba1a797cf0d6e3a, type: 3}
+  - {fileID: 536099872688549585, guid: b43bcbb361a3c48578b7e48795a03598, type: 3}
 --- !u!114 &1362306591
 MonoBehaviour:
   m_ObjectHideFlags: 0

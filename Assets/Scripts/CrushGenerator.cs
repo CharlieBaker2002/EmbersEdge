@@ -224,6 +224,7 @@ public class CrushGenerator : Building, IEnergyAccumulator, IChipConsumer
             {
                 var e = line.chips[i];
                 if (e.exiting || e.tile == null || e.chip == null || e.chip.Absorbing || e.chip.Fading) continue;
+                if (e.chip is Package) continue;   // cargo for a ship, not ore
                 if (intoMe && e.tile == line.tail) continue;
                 if (!ChipConsumers.FootprintAdjacent(this, e.tile.Centre)) continue;
                 float d = ((Vector2)e.chip.transform.position - me).sqrMagnitude;

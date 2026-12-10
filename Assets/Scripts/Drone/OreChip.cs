@@ -84,12 +84,19 @@ public class OreChip : MonoBehaviour
 
     void OnEnable()
     {
-        all.Add(this);
+        Register();
         born = Time.time;
         transform.localScale = Vector3.zero;
     }
 
-    void OnDisable() => all.Remove(this);
+    void OnDisable() => Unregister();
+
+    /// <summary>On / off the LOOSE registry — <see cref="all"/> for ore. A <see cref="Package"/>
+    /// rides belts as a chip but is never loose ore: it keeps its own list, so no drone, Hoover,
+    /// Collector, consumer ring or clear-cycle fade (everything that scans <see cref="all"/>)
+    /// ever sees one.</summary>
+    protected virtual void Register() { if (!all.Contains(this)) all.Add(this); }
+    protected virtual void Unregister() => all.Remove(this);
 
     // ---- absorb-into-drone (the visible pickup) ----
     Transform mouth;      // collecting drone; its work face hangs at local -Y (FaceDir points it here)
@@ -112,7 +119,7 @@ public class OreChip : MonoBehaviour
         absorbScale = transform.localScale;
         claimedBy = null;
         stored = null;   // a store's cluster prunes the entry itself (Absorbing)
-        all.Remove(this);
+        Unregister();
         if (rb != null) rb.simulated = false;   // stop skidding/being plowed mid-swallow
     }
 
@@ -122,7 +129,7 @@ public class OreChip : MonoBehaviour
     {
         stored = holder;
         claimedBy = null;
-        all.Remove(this);
+        Unregister();
         if (rb != null)
         {
             rb.linearVelocity = Vector2.zero;
@@ -139,7 +146,7 @@ public class OreChip : MonoBehaviour
     {
         stored = null;
         scaleMul = 1f;
-        if (!all.Contains(this)) all.Add(this);
+        Register();
         if (rb != null) rb.simulated = true;
         var body = GetComponent<Collider2D>();
         if (body != null) body.enabled = true;
@@ -154,7 +161,7 @@ public class OreChip : MonoBehaviour
         fading = true;
         claimedBy = null;
         stored = null;
-        all.Remove(this);
+        Unregister();
         if (rb != null) rb.simulated = false;
         var body = GetComponent<Collider2D>();
         if (body != null) body.enabled = false;

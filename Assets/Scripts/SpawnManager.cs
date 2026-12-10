@@ -80,6 +80,9 @@ public class SpawnManager : MonoBehaviour
     public Transform Followers;
     public TextMeshProUGUI timeText;
     public System.Action OnNewDay;
+    /// <summary>A wave has been summoned (every start path goes through SetPreAttack): the
+    /// warm-up is running, enemies are imminent. The merchant ship takes off on this.</summary>
+    public System.Action OnWaveStart;
     private float sinceLastBigAttack = 0f;
     private float activityLevel;     // 0.45–1, drives wave VISUALS (spin / Acco wibble / slider)
     private float waveRand = 1f;     // budget multiplier rolled per cycle (EnsureActivityRolled)
@@ -569,6 +572,7 @@ public class SpawnManager : MonoBehaviour
             EE.StartCoroutine(EE.Acco(activityLevel + EE.bias));
         }
         dayState = DayState.PreAttack;
+        OnWaveStart?.Invoke();
         CameraScript.i?.ApplyDimensionScale();   // enemies imminent — adopt the wave zoom
         timer = EmbersEdge.warmUpTime;
         UpdateActivitySlider(activityLevel);

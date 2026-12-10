@@ -362,6 +362,7 @@ public class Hoover : WeaponScript
                 var e = line.chips[i];
                 var chip = e.chip;
                 if (chip == null || chip.Absorbing || chip.Fading) continue;
+                if (chip is Package) continue;   // cargo for a ship, not ore
                 if (InCone(chip.transform.position, mouth, aim, cosHalf, mf, ref bd)) best = e;
             }
             if (best != null && line.ReleaseTo(best) != null) tubeDrawT = Mathf.Max(0.01f, tubeDrawInterval);

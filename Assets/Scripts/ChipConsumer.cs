@@ -69,6 +69,18 @@ public interface IChipConsumer
     /// no elsewhere, so a belt ending on the wrong side of it isn't that belt's end and stacks
     /// up instead of spilling chip the building would never take.</summary>
     bool AcceptsHandoverAt(Vector2 p) => true;
+
+    /// <summary>Bag-space units a Belt may let go at this exit point RIGHT NOW (its tail spends
+    /// 2 per chip). The whole building's want by default; a building with several separate
+    /// intakes (a Landing Dock: one port per ship compartment) answers for the one at
+    /// <paramref name="p"/>, so a belt never pushes out more than that port can seat.</summary>
+    float HandoverSpaceAt(Vector2 p) => ChipDemandSpace;
+
+    /// <summary>Would a PACKAGE handed over at this point be taken right now? Packages are not
+    /// chip (see <see cref="Package"/>): <see cref="AcceptsChip"/> is never asked about one, and
+    /// only a building that says yes here ever gets one — through <see cref="TakeDelivered"/>.
+    /// Default no: every ore eater refuses packages without knowing they exist.</summary>
+    bool AcceptsPackage(Package package, Vector2 p) => false;
 }
 
 /// <summary>
