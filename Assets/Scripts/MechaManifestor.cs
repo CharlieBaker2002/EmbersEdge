@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
+// Start fits the starting parts, which needs CharacterScript.Start to have run first (ability slots, health slider).
+[DefaultExecutionOrder(100)]
 public class MechaManifestor : Building, IClickable
 {
     public static MechaManifestor i;

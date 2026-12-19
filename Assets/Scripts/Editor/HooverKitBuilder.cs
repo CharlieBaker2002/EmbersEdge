@@ -70,7 +70,7 @@ public static class HooverKitBuilder
         settings.spriteAlignment = (int)SpriteAlignment.BottomCenter;
         settings.spritePivot = new Vector2(0.5f, 0f);
         settings.spriteMeshType = SpriteMeshType.Tight;
-        settings.spriteGenerateFallbackPhysicsShape = true;
+        settings.spriteGenerateFallbackPhysicsOutline = true;
         ti.SetTextureSettings(settings);
         ti.secondarySpriteTextures = emission != null
             ? new[] { new SecondarySpriteTexture { name = "_Emission", texture = emission } }

@@ -35,7 +35,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2553573339652088345
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -92,6 +92,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!114 &5855675129175816338
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -141,4 +142,5 @@ MonoBehaviour:
   stepSeconds: 0.35
   energyPerStep: 0.0125
   chipsPerTile: 1
+  previewPrefab: {fileID: 5335038599542082679, guid: f74884f92630044f484d753252fecc22, type: 3}
   cell: {x: 0, y: 0}

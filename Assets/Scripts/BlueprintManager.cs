@@ -117,6 +117,7 @@ public class BlueprintManager : MonoBehaviour
 
         foreach (Blueprint bp in allbps) //set up researched and toDiscover and maxRarity
         {
+            if (bp == null) continue; // a deleted blueprint asset must not abort Awake
             if (!buf.Contains(bp))
             {
                 toDiscover.Add(bp);

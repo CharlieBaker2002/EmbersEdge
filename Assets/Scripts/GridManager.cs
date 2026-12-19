@@ -295,7 +295,8 @@ public class GridManager : MonoBehaviour
         return true;
     }
 
-    public void SetArea(Vector2Int anchor, Vector2Int size, bool state)
+    /// <param name="refreshPower">False when placing many at once: call <see cref="RefreshEnergyCells"/> after the last one.</param>
+    public void SetArea(Vector2Int anchor, Vector2Int size, bool state, bool refreshPower = true)
     {
         EnsureBuilt();
         for (int y = 0; y < size.y; ++y)
@@ -311,7 +312,7 @@ public class GridManager : MonoBehaviour
             }
         
         // Refresh energy cells when buildings are placed/removed
-        RefreshEnergyCells();
+        if (refreshPower) RefreshEnergyCells();
     }
 
     /// <summary>
@@ -391,6 +392,40 @@ public class GridManager : MonoBehaviour
 
         lastAnchor = anchor;
         lastSize   = size;
+    }
+
+    readonly List<Vector2Int> lastCells = new List<Vector2Int>();   // cells highlighted by PreviewCells
+
+    /// <summary>Highlight loose cells (a dragged belt run): green for what will be placed, red for what's in the way.</summary>
+    public void PreviewCells(List<Vector2Int> good, List<Vector2Int> bad)
+    {
+        ClearCellPreview();
+        Paint(good, brightClearColour);
+        Paint(bad, brightBlockedColour);
+
+        void Paint(List<Vector2Int> cells, Color colour)
+        {
+            for (int k = 0; k < cells.Count; ++k)
+            {
+                var c = cells[k];
+                if (!Inside(c.x, c.y) || overlay[c.x, c.y] == null) continue;
+                overlay[c.x, c.y].color = colour;
+                overlay[c.x, c.y].sortingLayerID = SortingLayer.NameToID("Buildings");
+                lastCells.Add(c);
+            }
+        }
+    }
+
+    public void ClearCellPreview()
+    {
+        for (int k = 0; k < lastCells.Count; ++k)
+        {
+            var c = lastCells[k];
+            if (!Inside(c.x, c.y) || overlay[c.x, c.y] == null) continue;
+            overlay[c.x, c.y].color = baseColour[c.x, c.y];
+            overlay[c.x, c.y].sortingLayerID = SortingLayer.NameToID("Default");
+        }
+        lastCells.Clear();
     }
 
     /// <summary>Called by <see cref="BM"/> when entering build mode.</summary>

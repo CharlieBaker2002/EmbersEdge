@@ -43,6 +43,8 @@ public class Belt : Building
     public float energyPerStep = 0.1f;
     [Tooltip("Chips one tile carries at once (they ride as a group).")]
     public int chipsPerTile = 5;
+    [Tooltip("One tile of the drag-to-place preview (Tools/Belt Kit/3).")]
+    public BeltPreviewTile previewPrefab;
 
     // ------------------------------------------------------------------ registry / lines
 
@@ -82,6 +84,7 @@ public class Belt : Building
     [System.NonSerialized] public bool running;
 
     public override bool ShowsHealthBar => false;
+    public override bool ShowsOreCount => false;    // 1 ore on a quarter-cell tile: "0/1" in a row hides which way the belt runs
     public override float PeakEnergyDemand => 0f;   // ONE gauge per line (BeltEnergyBar), not a ThrottleBar per tile
 
     /// <summary>Travel direction: the tile's up, snapped to an axis.</summary>

@@ -733,6 +733,10 @@ public class Building : MonoBehaviour, IOnDeath, IClickable //functionality for 
     /// placements and zero-cost buildings stay instant.</summary>
     public bool UsesOreConstruction => oreRequired > 0 && !builtYet && PathZone.AtBase(transform.position);
 
+    /// <summary>Does a ghost waiting for ore show its "n/N" count? Off for tiny tiles laid in runs,
+    /// where the labels overlap into a smear.</summary>
+    public virtual bool ShowsOreCount => true;
+
     /// <summary>The "n/N" readout over a ghost while ore is arriving (the same numText the
     /// ember-icon phase uses; a ghost never runs that phase).</summary>
     public void ShowOreProgress(int delivered, int required, bool show = true)

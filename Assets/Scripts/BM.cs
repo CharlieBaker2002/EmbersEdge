@@ -51,6 +51,7 @@ public class BM : MonoBehaviour //Building Manager
     // multi-drag placement (Building.multiDrag): sweep with the button held to stamp copies
     Vector2Int lastStampCell;
     bool dragArmed;      // a deliberate click starts the sweep (guards against the menu click's held button)
+    BeltDrag beltDrag;   // belts are placed by dragging a whole run (press, drag, release) — see BeltDrag
     bool upfrontSpent;   // the menu click pre-charged ONE copy; later stamps charge per placement
 
     // ---- dungeon placement (Building.dungeonBuildable, e.g. the Telepad) ----
@@ -91,7 +92,17 @@ public class BM : MonoBehaviour //Building Manager
         IM.i.pi.Player.Escape.Enable();
         IM.i.pi.Player.Build.Enable();
         clickAction = delegate { TryPlace(); };
-        escape = () => Escape();
+        escape = () =>
+        {
+            // Escape mid-drag only drops the run; the belt stays in hand (the router popped us, so go back on).
+            if (beltDrag != null && beltDrag.Dragging)
+            {
+                beltDrag.Cancel();
+                EscapeRouter.i?.Push(escape);
+                return;
+            }
+            Escape();
+        };
         closeUIDel = CloseUIs;
         goToDaddy = () =>
         {
@@ -105,6 +116,11 @@ public class BM : MonoBehaviour //Building Manager
 
     private void Update()
     {
+        if (beltDrag != null)
+        {
+            TickBeltDrag();
+            return;
+        }
         // Placed-building hotkeys. The placement ghost handles its own R inside the follow
         // coroutine, so a live session owns the key exclusively.
         if (planting || redBuilding != null) return;
@@ -281,6 +297,13 @@ public class BM : MonoBehaviour //Building Manager
     {
         yield return null;
         IM.i.pi.Player.Interact.Enable();
+        if (!dungeonMode && rbb is Belt belt && belt.previewPrefab != null)
+        {
+            // The run preview replaces the single ghost; input is polled in Update from here on.
+            foreach (SpriteRenderer s in redBuilding.GetComponentsInChildren<SpriteRenderer>(true)) s.enabled = false;
+            beltDrag = new BeltDrag(belt.previewPrefab, () => buildings, PlaceBeltTile);
+            yield break;
+        }
         while (redBuilding != null)
         {
             yield return GS.WFFU;
@@ -321,6 +344,29 @@ public class BM : MonoBehaviour //Building Manager
         }
     }
 
+    Vector2Int CursorCell()
+    {
+        Vector2 world = IM.controller && IM.i.CActive() ? (Vector2)IM.i.controllerCursor.position : IM.i.MousePosition();
+        return GridManager.i.WorldToGrid(world);
+    }
+
+    void TickBeltDrag()
+    {
+        var interact = IM.i.pi.Player.Interact;
+        beltDrag.MoveTo(CursorCell());
+        if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame) beltDrag.Turn();
+        if (!beltDrag.Dragging) return;
+        if (!interact.enabled) beltDrag.Cancel();          // control was taken away (death, menus): don't place
+        else if (!interact.IsPressed()) beltDrag.Release();
+    }
+
+    void PlaceBeltTile(Vector2Int cell, Quaternion rotation)
+    {
+        anchorCell = cell;
+        var built = Instantiate(redbuildingPrefab, GridManager.i.GridToWorld(cell), rotation);
+        Commit(built, built.GetComponentInChildren<Building>(true), true, false);
+    }
+
     /// <summary>World-space bounding size after rotation. 90°/270° swap x and y.</summary>
     Vector2 EffectiveSize()
     {
@@ -338,6 +384,8 @@ public class BM : MonoBehaviour //Building Manager
     public void Escape(bool activateGoToDaddy = true)
     {
         StopAllCoroutines();
+        beltDrag?.Dispose();
+        beltDrag = null;
         if (!dungeonMode) GridManager.i.DeactivateGrid();
         if (redBuilding != null)
         {
@@ -379,6 +427,12 @@ public class BM : MonoBehaviour //Building Manager
             return;
         }
 
+        if (beltDrag != null)
+        {
+            beltDrag.Press(CursorCell());   // placed on release, by TickBeltDrag
+            return;
+        }
+
         if (!GridManager.i.AreaClear(anchorCell, gridSize))
             return;
 
@@ -417,14 +471,14 @@ public class BM : MonoBehaviour //Building Manager
     /// occupancy, era tint, registry. Placement is free; the building then stands as a BLUEPRINT
     /// ghost until <see cref="Building.oreRequired"/> chips reach it (GhostIntake prints the art
     /// in per chip and completes it). Zero-cost buildings complete immediately.</summary>
-    void Commit(GameObject built, Building bb, bool freshInstance)
+    void Commit(GameObject built, Building bb, bool freshInstance, bool refreshPower = true)
     {
         if (dungeonMode)
         {
             CommitDungeon(built, bb);
             return;
         }
-        GridManager.i.SetArea(anchorCell, gridSize, true);
+        GridManager.i.SetArea(anchorCell, gridSize, true, refreshPower);
         bb.anchorCell = anchorCell;
         bb.gridSize = gridSize;
 

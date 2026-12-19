@@ -133,7 +133,7 @@ public class GhostIntake : MonoBehaviour, IChipConsumer
     /// <summary>No "n/N" over a wreck until the day after it fell — even the Tube, which
     /// may already be taking its chip (user rule 2026-09-13).</summary>
     bool CounterHidden => rebuild && b != null && !b.DayAfterDeath;
-    void RefreshCounter() => b.ShowOreProgress(Delivered, Required, !CounterHidden);
+    void RefreshCounter() => b.ShowOreProgress(Delivered, Required, b.ShowsOreCount && !CounterHidden);
     public bool ChipIntakeActive => !done && b != null && (rebuild || !b.builtYet) && Remaining > 0 && !b.MarkedForDemolition && !Locked;
     public Vector2 ChipDropPoint => transform.position;
     /// <summary>Footprint half-extent plus the authored reach — a sprayed load only has to land
@@ -409,7 +409,7 @@ public class GhostIntake : MonoBehaviour, IChipConsumer
     {
         if (srs == null) return null;
         float jitter = fillMat != null && fillMat.HasProperty(JitterId) ? fillMat.GetFloat(JitterId) : 0.07f;
-        var rng = new System.Random(GetInstanceID());
+        var rng = new System.Random(GetEntityId().GetHashCode());
         var blockHash = new Dictionary<long, float>();
         var orders = new List<float>(4096);
         foreach (var sr in srs)

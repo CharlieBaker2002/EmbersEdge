@@ -5,6 +5,8 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
+// Awake resets every static registry, so it must run before any other Awake reads or fills one.
+[DefaultExecutionOrder(-1000)]
 public class RefreshManager : MonoBehaviour
 {
     //THIS SCRIPT IS USED FOR SOME IENUMERATORS THAT NEED OFFLOADING
